@@ -1,0 +1,10 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/dist
+.env
+model
+docs
+.playwright-mcp
+backend/dev-mail.log
+backend/tests

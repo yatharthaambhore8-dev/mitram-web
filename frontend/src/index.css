@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+/* MITRAM palette. It comes from a Paithani, the silk sari of Maharashtra: an aubergine body, a peacock-green border and a gold zari edge,
+   laid on limewashed wall. Aubergine, gold and "flame" are the exact logo colours, so the logo is at home on every page.
+   Peacock = go: main buttons, answering, taken, connected.  Plum = who we are: headings, walls, the chosen menu item.
+   Coral = needs attention: only alerts, help, ending and deleting.  Gold and flame are for shapes, never for text. */
+@theme {
+  --color-*: initial;
+  --color-white: #fffefe;
+  --color-ivory: #fbf8f5;
+  --color-plaster: #f1e9e7;
+  --color-clay: #ddcfce;
+  --color-plum-100: #f2e6ec;
+  --color-plum-300: #cba9b8;
+  --color-plum-500: #86566f;
+  --color-plum-700: #552e47;
+  --color-plum-900: #341a2b;
+  --color-peacock-100: #dcebe7;
+  --color-peacock-300: #8fc0b7;
+  --color-peacock-500: #277a72;
+  --color-peacock-700: #0f5650;
+  --color-peacock-900: #083a37;
+  --color-flame: #f74730;
+  --color-coral: #bf301b;
+  --color-coral-100: #fde5df;
+  --color-gold: #ffb11b;
+  --color-ink: #2b1a25;
+  --color-ink-2: #62525c;
+  --color-amber: #875300;
+  --color-amber-100: #ffefcc;
+  --font-sans: "Manrope Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
+  --ease-calm: cubic-bezier(.22, .8, .26, 1);
+  --ease-spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067 22.4%, 1.089 25.8%, 1.085 29.7%, 1.016 43.2%, .994 50.8%, .995 64%, 1);
+}
+
+@layer base {
+  html { font-size: 106.25%; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  html.large-text { font-size: 122%; }
+  body { @apply bg-ivory text-ink font-sans antialiased; line-height: 1.6; }
+  h1, h2, h3 { font-weight: 560; letter-spacing: -.028em; line-height: 1.08; text-wrap: balance; }
+  h3 { letter-spacing: -.015em; line-height: 1.25; }
+  p { text-wrap: pretty; }
+  :lang(hi) :is(h1, h2, h3), :lang(mr) :is(h1, h2, h3), :is(h1, h2, h3):lang(hi), :is(h1, h2, h3):lang(mr) { letter-spacing: 0; line-height: 1.32; }
+  :focus-visible { outline: 3px solid var(--color-peacock-500); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-peacock-300); color: var(--color-ink); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+  input, select, textarea { font: inherit; color: inherit; }
+}
+
+@utility wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+@utility display-1 { font-size: clamp(2.5rem, 5.6vw, 5.1rem); }
+@utility display-2 { font-size: clamp(2rem, 3.9vw, 3.4rem); }
+@utility lead { font-size: clamp(1.06rem, 1.35vw, 1.28rem); line-height: 1.6; color: var(--color-ink-2); }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 font-semibold rounded-[10px] text-center leading-tight; transition: background-color .2s, color .2s, border-color .2s, transform .35s var(--ease-spring); }
+  .btn:active:not(:disabled) { transform: scale(.96); transition-duration: .2s, .2s, .2s, .08s; }
+  .btn-solid { @apply bg-peacock-700 text-white hover:bg-peacock-900; }
+  .btn-line { @apply border-[1.5px] border-ink/60 hover:border-plum-700 hover:bg-plum-700 hover:text-white; }
+  .btn-soft { @apply bg-plaster hover:bg-clay; }
+  .btn-danger { @apply bg-coral text-white hover:bg-[#9f2614]; }
+  .btn-sm { @apply min-h-11 px-4 text-[.94rem]; }
+  .link { font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 2px; transition: background-size .45s var(--ease-calm), color .2s; }
+  .link:hover { @apply text-peacock-700; animation: underline .6s var(--ease-calm); }
+  .field { @apply w-full min-h-12 rounded-[10px] border-[1.5px] border-ink/35 bg-white px-4 py-2.5 transition-[border-color,box-shadow] duration-200 hover:border-ink/60 focus:border-peacock-700 focus:outline-none focus:shadow-[0_0_0_3px_var(--color-peacock-300)]; }
+  .label { @apply block font-semibold mb-1.5; }
+  .panel { @apply bg-white rounded-2xl p-5 sm:p-6; }
+  /* the aubergine wall of the room. Text colours are turned over here, so everything inside follows */
+  .dado { --color-ink: #fbf3f6; --color-ink-2: #dcc6d1; --color-peacock-700: #b9ded7; background: #4a263d; color: var(--color-ink); }
+  /* the woven edge of a Paithani: gold coconut points on peacock green */
+  .zari::before { content: ""; display: block; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath fill='%230f5650' d='M0 0h22v18H0z'/%3E%3Cpath fill='%23e0a232' d='M0 0h22v2H0zM0 18c5-1 9-5 11-13 2 8 6 12 11 13z'/%3E%3Cpath fill='%230f5650' d='M7.500 18c2-1.500 3-3 3.500-5.500.5 2.500 1.500 4 3.500 5.500z'/%3E%3C/svg%3E") 50% 0 repeat-x; }
+}
+
+/* round robot screen: everything inside scales with the circle (cqw) */
+.rs { container-type: inline-size; aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; background: #fbf6f4; color: #2b1a25; }
+.rs-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 9cqw; line-height: 1.2; }
+.rs button, .rs .fake { border-radius: 50%; display: grid; place-items: center; color: #fffdf8; transition: transform .25s var(--ease-calm); }
+.rs button:active, .rs .press { transform: scale(.92); }
+.rs .pill { border-radius: 99cqw; }
+
+/* optional opening film: wide screens are filled; on tall ones the film keeps its width and its edges melt into the same wall and floor */
+.intro-set { background: linear-gradient(var(--wall, #fdfbf9) 30%, var(--floor, #f1e6e4) 82%); }
+.intro-film { position: absolute; left: 50%; top: 50%; width: max(100vw, min(178vh, 112vw)); max-width: none; height: auto; translate: -50% -50%; }
+@media (max-aspect-ratio: 8/5) { .intro-film { mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); } }
+
+/* ---------------------------------------------------------------- movement */
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+:is(:lang(hi), :lang(mr)) .word { padding-block: .18em .22em; margin-block: -.18em -.22em; }
+.word > span { display: inline-block; }
+.headline .word > span { transform: translateY(118%); }
+.headline.is-in .word > span { animation: rise .85s calc(var(--d, 0s) + var(--i) * 45ms) var(--ease-calm) both; }
+@keyframes rise { from { transform: translateY(118%) } to { transform: none } }
+.swap-in { animation: fade-in .45s ease both; } .swap-out { animation: fade-out .45s ease both; }
+.step-in { animation: step-in .6s var(--ease-calm) both; }
+@keyframes step-in { from { opacity: 0; transform: translateY(18px) } }
+@keyframes sheet-up { from { transform: translateY(100%) } }
+@keyframes underline { from { background-size: 0 1.5px } to { background-size: 100% 1.5px } }
+/* the opening: the ball rolls in (x), the arches spring up (a, b), the ball jumps between them (y) and the arches give a little (dip); then the symbol makes room for the name */
+.intro-logo { --s: 2.3; } @media (min-width: 48rem) { .intro-logo { --s: 1.75; } }
+.intro-logo * { transform-box: view-box; will-change: transform; }
+.io-symbol { transform-origin: 386px 660px; animation: io-symbol .8s 1.92s cubic-bezier(.6, 0, .15, 1) both; }
+.io-a { transform-origin: 296px 660px; animation: io-arch .7s .55s var(--ease-spring) both; }
+.io-b { transform-origin: 481px 656px; animation: io-arch .7s .78s var(--ease-spring) both; }
+.io-x { animation: io-x 1.72s both; }
+.io-y { animation: io-y 1.95s both; }
+.io-dip { transform-origin: 386px 660px; animation: io-dip .42s 1.69s ease-out both; }
+.io-shade { transform-origin: 386px 664px; animation: io-shade 3s .5s both; opacity: .13; }
+.io-letter { transform-origin: 1200px 654px; animation: io-letter .62s calc(2.38s + var(--i) * 60ms) var(--ease-spring) both; }
+.io-dot { animation: io-dot .6s 2.7s both; }
+.intro-line { animation: step-in .6s 2.95s var(--ease-calm) both; }
+@keyframes io-symbol { from { transform: translateX(571px) scale(var(--s)) } to { transform: none } }
+@keyframes io-arch { from { transform: scale(.75, 0) } to { transform: none } }
+@keyframes io-x { 0% { transform: translateX(-900px); animation-timing-function: cubic-bezier(.16, .6, .35, 1) } 52%, 72% { transform: translateX(-90px); animation-timing-function: linear } 100% { transform: none } }
+@keyframes io-y { 0%, 62% { transform: translateY(203.7px); animation-timing-function: cubic-bezier(.2, .6, .35, 1) } 76% { transform: translateY(-105px); animation-timing-function: cubic-bezier(.6, 0, .85, .5) } 88% { transform: none; animation-timing-function: ease-out } 94% { transform: translateY(-16px); animation-timing-function: ease-in } 100% { transform: none } }
+@keyframes io-dip { 35% { transform: scale(1.025, .94) } 70% { transform: scale(.99, 1.015) } }
+@keyframes io-shade { 0% { transform: scaleX(0) } 25%, 80% { transform: none; opacity: .13 } 100% { opacity: 0 } }
+@keyframes io-letter { from { transform: scaleY(0) } to { transform: none } }
+@keyframes io-dot { 0% { transform: translateY(-190px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 25% { opacity: 1 } 60% { transform: none; animation-timing-function: ease-out } 78% { transform: translateY(-26px); animation-timing-function: ease-in } 100% { transform: none } }
+@keyframes ring { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(1.55); opacity: 0 } }
+@keyframes bar { 0%, 100% { transform: scaleY(.25) } 50% { transform: scaleY(1) } }
+@keyframes flow { to { stroke-dashoffset: -28 } }
+@keyframes type { from { opacity: 0; transform: translateY(.4em) } }
+@keyframes drop { from { opacity: 0; transform: translateY(-1.2em) } }
+@keyframes draw { from { transform: scaleX(0) } }
+@keyframes pop { from { transform: scale(0) } }
+@keyframes fade-out { to { opacity: 0 } }
+@keyframes fade-in { from { opacity: 0 } }
+
+/* Tied to the scroll position and run by the compositor. Without support everything simply stands in its final place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift { view-timeline: --drift; } .drift > img { animation: drift linear both; animation-timeline: --drift; }
+    .hero { view-timeline: --hero; } .hero-pic { animation: hero-out linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .thread { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 42%; }
+    .answer { animation: answer linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    .meet { view-timeline: --meet; --gap: 34vw; } .meet * { animation-timeline: --meet; animation-fill-mode: both; animation-range: entry 35% cover 52%; }
+    .meet-a { animation-name: meet-a; } .meet-b { animation-name: meet-b; } .meet-ball { animation-name: meet-ball; }
+  }
+}
+@keyframes drift { from { transform: translateY(-9%) } to { transform: none } }
+@keyframes hero-out { to { transform: translateY(12%) } }
+@keyframes answer { from { opacity: 0; transform: translateX(28px) } }
+@keyframes meet-a { from { transform: translateX(calc(var(--gap) * -1)) } }
+@keyframes meet-b { from { transform: translateX(var(--gap)) } }
+@keyframes meet-ball { 0%, 62% { transform: translateY(-190%); opacity: 0 } 72% { opacity: 1 } 100% { transform: none } }
+
+/* page changes: the header stays, the marker slides to the new page, the old page leaves quickly and the new one settles */
+.site-header { view-transition-name: site-header; } .nav-mark { view-transition-name: nav-mark; }
+::view-transition-group(site-header) { z-index: 10; } ::view-transition-group(nav-mark) { z-index: 11; animation-duration: .5s; animation-timing-function: var(--ease-calm); }
+::view-transition-old(root) { animation: fade-out .16s ease both; } ::view-transition-new(root) { animation: page-in .42s .08s var(--ease-calm) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px) } }
+
+.leaflet-container { font: inherit; z-index: 0; border-radius: 1rem; }
+/* long pages: sections that are far away are not drawn and their loops stand still */
+.far { content-visibility: auto; contain-intrinsic-size: auto var(--h, 52rem); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+html.calm *, html.calm *::before, html.calm *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+html.calm::view-transition-group(*), html.calm::view-transition-old(*), html.calm::view-transition-new(*) { animation: none !important; }
+@media print { header, footer, .no-print { display: none !important; } .headline .word > span { transform: none !important; } }

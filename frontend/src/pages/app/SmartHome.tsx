@@ -1,0 +1,16 @@
+import { DoorOpen, Fan, Lightbulb, Lock, LockOpen, Plug, Plus, Snowflake, Thermometer, Trash } from '@/components/icons'
+import { useState } from 'react'
+import { fill, useWords } from '@/lib/words'
+import { cx, group } from '@/lib/util'
+import { Field } from '../Auth'
+import { Load, Select, Source, Switch, Title, useApp, useDo, useE, ViewOnly } from './ctx'
+
+const ICON = { light: Lightbulb, fan: Fan, ac: Snowflake, door_lock: Lock, plug: Plug, sensor: Thermometer, other: DoorOpen }
+export default function SmartHome() {
+  const w = useWords().app, h = w.home, { can } = useApp(), q = useE<any[]>('/devices'), [run, busy] = useDo(), [add, setAdd] = useState(false), [sim, setSim] = useState(true)
+  return (
+    <><Title sub={h.d} action={can && <button type="button" aria-expanded={add} className="btn btn-solid" onClick={() => setAdd(!add)}><Plus weight="bold" aria-hidden />{h.add}</button>}>{h.title}</Title><ViewOnly />
+      {add && <form className="panel mb-6 grid gap-5 sm:grid-cols-3" onSubmit={async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; if (await run('/devices', { ok: w.saved, body: { name: f.name, room: f.room || null, kind: f.kind, is_simulated: sim, gpio_pin: sim ? null : +f.pin } })) setAdd(false) }}><Field id="name" label={h.name} required minLength={2} maxLength={80} autoFocus /><Field id="room" label={h.room} maxLength={80} /><Select id="kind" label={h.kind}>{Object.entries(h.kinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select><div className="flex min-h-12 items-center gap-3 self-end"><Switch on={sim} onChange={setSim} label={h.simulated} />{h.simulated}</div>{!sim && <Field id="pin" label={h.pin} type="number" min={2} max={27} required />}<div className="sm:col-span-3"><button className="btn btn-solid" disabled={busy}>{w.add}</button></div></form>}
+      <Load q={q}>{d => d.length ? <div className="grid items-start gap-x-8 gap-y-7 md:grid-cols-2">{group(d, x => x.room || h.noRoom).map(([room, l]) => <section key={room}><h2 className="border-b-[3px] border-gold/60 pb-2 text-[1.2rem]">{room}</h2><ul>{l.map(x => { const lock = x.kind === 'door_lock', I = lock && !x.is_on ? LockOpen : ICON[x.kind as keyof typeof ICON]; return <li key={x.id} className="flex items-center gap-4 border-b border-ink/15 py-4"><I size={30} weight={x.is_on ? 'fill' : 'regular'} className={cx('shrink-0', x.is_on ? 'text-peacock-700' : 'text-ink-2')} aria-hidden /><div className="min-w-0 flex-1"><p className="font-semibold">{x.name}</p><p className="flex flex-wrap items-center gap-x-2 text-[.92rem] text-ink-2">{x.kind !== 'sensor' && (x.pending ? h.pending : lock ? (x.is_on ? h.locked : h.unlocked) : x.is_on ? h.on : h.off)}{x.is_simulated && <Source s="simulated" />}</p></div>{x.kind !== 'sensor' && <Switch on={x.is_on} disabled={!can || busy || x.pending} label={x.name} onChange={v => run(`/devices/${x.id}/switch`, { body: { is_on: v } })} />}{can && <button type="button" aria-label={`${w.del} ${x.name}`} className="grid h-11 w-9 place-items-center text-ink-2 hover:text-coral" onClick={() => confirm(`${w.del}: ${x.name}?`) && run(`/devices/${x.id}`, { method: 'DELETE' })}><Trash size={20} /></button>}</li> })}</ul></section>)}</div> : <p className="panel">{fill(h.empty, {})}</p>}</Load></>
+  )
+}
